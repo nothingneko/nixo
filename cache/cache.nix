@@ -38,7 +38,7 @@
       PermitRootLogin = "no";
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
-      AllowUsers = [ "jade" ];
+      AllowUsers = [ "jaiden" ];
       X11Forwarding = false;
       MaxAuthTries = 3;
       LoginGraceTime = 20;
@@ -47,11 +47,11 @@
     };
   };
 
-  users.users.jade = {
+  users.users.jaiden = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAA... jade"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGThnNSuRdL8UhNsxshEr5iUcNvPxH1+qCnhtmDSMzfM sakura-stack"
     ];
   };
 

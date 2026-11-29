@@ -73,8 +73,9 @@
 
   nix.settings = {
     max-jobs = 0;
+    experimental-features = [ "nix-command" "flakes" ];
     substituters = [ "https://nixo.jaiden.sh" ];
-    trusted-public-keys = [ "nixo.jaiden.sh-1:REPLACE_ME=" ]; 
+    trusted-public-keys = [ "nixo.jaiden.sh-1:c0pBG8ufa9tS1/0su7rVJfviFMdiE3f0senfgOvc/P0=" ]; 
   };
   nix.gc = { automatic = true; options = "--delete-older-than 3d"; };
 

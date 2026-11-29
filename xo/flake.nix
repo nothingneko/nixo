@@ -7,8 +7,8 @@
     nixosConfigurations.xo = nixpkgs.lib.nixosSystem {
       # change when fork!
       specialArgs.owner = {
-        name = "jade";
-        sshKeys = [ "ssh-ed25519 AAAA... jade" ];
+        name = "jaiden";
+        sshKeys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGThnNSuRdL8UhNsxshEr5iUcNvPxH1+qCnhtmDSMzfM sakura-stack" ];
       };
       modules = [
         { nixpkgs.hostPlatform = "i686-linux"; }

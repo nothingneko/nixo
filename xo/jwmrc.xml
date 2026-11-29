@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+
+<JWM>
+
+  <!-- ===== Palette =====
+       base      #16161e   desktop / tray
+       surface   #1f1f2b   windows, menus
+       overlay   #2b2b3b   hover / inactive buttons
+       text      #e4e4ef
+       subtext   #8c8ca6
+       accent    #6c8cff   focus, active task
+       danger    #ff6b81
+  -->
+
+  <!-- ===== Windows ===== -->
+  <WindowStyle decorations="flat">
+    <Font>Inter:size=9:weight=medium</Font>
+    <Width>2</Width>
+    <Height>30</Height>
+    <Corner>5</Corner>
+    <Foreground>#8c8ca6</Foreground>
+    <Background>#1f1f2b</Background>
+    <Outline>#2b2b3b</Outline>
+    <Opacity>1.0</Opacity>
+    <Active>
+      <Foreground>#e4e4ef</Foreground>
+      <Background>#262636</Background>
+      <Outline>#6c8cff</Outline>
+      <Opacity>1.0</Opacity>
+    </Active>
+  </WindowStyle>
+
+  <!-- ===== Bottom bar ===== -->
+  <Tray x="0" y="-1" height="40" autohide="off" layer="above">
+    <TrayButton icon="@NIX_ICON@" popup="Apps">root:1</TrayButton>
+    <Spacer width="6"/>
+    <Pager labeled="false"/>
+    <Spacer width="6"/>
+    <TaskList maxwidth="260"/>
+    <Dock spacing="4"/>
+    <Clock format="%a %d %b   %H:%M">exec:xterm -e cal -3</Clock>
+    <Spacer width="10"/>
+  </Tray>
+
+  <TrayStyle decorations="flat">
+    <Font>Inter:size=9:weight=medium</Font>
+    <Background>#16161e</Background>
+    <Foreground>#e4e4ef</Foreground>
+    <Outline>#16161e</Outline>
+    <Opacity>1.0</Opacity>
+  </TrayStyle>
+
+  <TaskListStyle decorations="flat" group="false" list="desktop" showkill="false">
+    <Font>Inter:size=9</Font>
+    <Foreground>#8c8ca6</Foreground>
+    <Background>#16161e</Background>
+    <Outline>#16161e</Outline>
+    <Active>
+      <Foreground>#e4e4ef</Foreground>
+      <Background>#2b2b3b</Background>
+      <Outline>#6c8cff</Outline>
+    </Active>
+  </TaskListStyle>
+
+  <TrayButtonStyle decorations="flat">
+    <Font>Inter:size=10:weight=bold</Font>
+    <Foreground>#6c8cff</Foreground>
+    <Background>#16161e</Background>
+    <Outline>#16161e</Outline>
+    <Active>
+      <Foreground>#16161e</Foreground>
+      <Background>#6c8cff</Background>
+      <Outline>#6c8cff</Outline>
+    </Active>
+  </TrayButtonStyle>
+
+  <PagerStyle>
+    <Outline>#2b2b3b</Outline>
+    <Foreground>#2b2b3b</Foreground>
+    <Background>#1f1f2b</Background>
+    <Text>#e4e4ef</Text>
+    <Font>Inter:size=8</Font>
+    <Active>
+      <Foreground>#6c8cff</Foreground>
+      <Background>#2b2b3b</Background>
+    </Active>
+  </PagerStyle>
+
+  <ClockStyle>
+    <Font>Inter:size=9:weight=medium</Font>
+    <Foreground>#e4e4ef</Foreground>
+    <Background>#16161e</Background>
+  </ClockStyle>
+
+  <MenuStyle decorations="flat">
+    <Font>Inter:size=10</Font>
+    <Foreground>#e4e4ef</Foreground>
+    <Background>#1f1f2b</Background>
+    <Outline>#2b2b3b</Outline>
+    <Opacity>1.0</Opacity>
+    <Active>
+      <Foreground>#16161e</Foreground>
+      <Background>#6c8cff</Background>
+    </Active>
+  </MenuStyle>
+
+  <PopupStyle enabled="true" delay="500">
+    <Font>Inter:size=9</Font>
+    <Outline>#2b2b3b</Outline>
+    <Foreground>#e4e4ef</Foreground>
+    <Background>#1f1f2b</Background>
+  </PopupStyle>
+
+  <!-- ===== Desktops ===== -->
+  <Desktops width="3" height="1">
+    <Background type="gradient">#1b1b2e:#0f0f16</Background>
+  </Desktops>
+
+  <!-- ===== Menu ===== -->
+  <RootMenu onroot="3">
+    <Program label="Terminal">xterm</Program>
+    <Program label="Run…">rofi -show drun</Program>
+    <Separator/>
+    <Restart label="Reload WM"/>
+    <Exit label="Log out" confirm="true"/>
+  </RootMenu>
+
+  <!-- ===== Behaviour ===== -->
+  <FocusModel>click</FocusModel>
+  <SnapMode distance="12">border</SnapMode>
+  <MoveMode coordinates="off" delay="0">outline</MoveMode>   
+  <ResizeMode coordinates="off">outline</ResizeMode>
+  <DoubleClickSpeed>400</DoubleClickSpeed>
+
+  <!-- maximize everything by default -->
+  <Group>
+    <Option>maximized</Option>
+    <Option>aerosnap</Option>
+  </Group>
+  <Group>
+    <Class>Rofi</Class>
+    <Option>noborder</Option>
+    <Option>notitle</Option>
+    <Option>centered</Option>
+  </Group>
+
+  <!-- ===== Keys (4 = Super) ===== -->
+  <Key mask="4" key="Return">exec:xterm</Key>
+  <Key mask="4" key="space">exec:rofi -show drun</Key>
+  <Key mask="A" key="Tab">next</Key>
+  <Key mask="AS" key="Tab">prev</Key>
+  <Key mask="4" key="q">close</Key>
+  <Key mask="4" key="Up">maximize</Key>
+  <Key mask="4" key="Down">minimize</Key>
+  <Key mask="4" key="Left">maxleft</Key>
+  <Key mask="4" key="Right">maxright</Key>
+  <Key mask="4" key="f">fullscreen</Key>
+  <Key mask="4" key="#">desktop#</Key>
+  <Key mask="4C" key="Left">ldesktop</Key>
+  <Key mask="4C" key="Right">rdesktop</Key>
+  <Key mask="4S" key="Left">sendl</Key>
+  <Key mask="4S" key="Right">sendr</Key>
+  <Key key="Up">up</Key>
+  <Key key="Down">down</Key>
+  <Key key="Return">select</Key>
+  <Key key="Escape">escape</Key>
+  <Key mask="CA" key="r">restart</Key>
+
+  <StartupCommand>xsetroot -cursor_name left_ptr</StartupCommand>
+</JWM>

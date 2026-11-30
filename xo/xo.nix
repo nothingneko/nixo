@@ -45,6 +45,8 @@
       MTD_NAND_CAFE = option module;
       LIBERTAS = module;
       LIBERTAS_USB = module;
+      
+      TCP_AO = lib.mkForce unset;
     };
   }];
 

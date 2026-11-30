@@ -70,6 +70,7 @@
   boot.kernel.sysctl."vm.swappiness" = 100; 
   boot.tmp.useTmpfs = false;
   documentation.enable = false;
+  system.disableInstallerTools = true;
 
   nix.settings = {
     max-jobs = 0;

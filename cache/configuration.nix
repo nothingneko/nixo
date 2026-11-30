@@ -122,5 +122,9 @@
     curl
     nano
     vim
+    micro
+    tmux
+    git
+    gh
   ];
 }

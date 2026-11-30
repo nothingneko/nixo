@@ -41,7 +41,7 @@
       FB_GEODE_LX = yes;
       FB_OLPC_DCON = option yes;
 
-      MMC_SDHCI_PCI = yes;
+      MMC_SDHCI_PCI = module;
       MTD_NAND_CAFE = option module;
       LIBERTAS = module;
       LIBERTAS_USB = module;
@@ -51,7 +51,7 @@
   boot.kernelParams = [ "console=tty0" "fbcon=font:SUN12x22" ];
   boot.initrd.includeDefaultModules = false; 
   boot.initrd.availableKernelModules = [
-    "mmc_block" "usb_storage" "uas" "ehci_pci" "ohci_pci" "vfat" "nls_cp437" "nls_iso8859_1"
+    "sdhci" "sdhci_pci" "mmc_block" "usb_storage" "uas" "ehci_pci" "ohci_pci" "vfat" "nls_cp437" "nls_iso8859_1"
   ];
 
   hardware.firmware = [

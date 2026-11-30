@@ -57,7 +57,7 @@
   hardware.firmware = [
     (pkgs.runCommand "libertas-firmware" { } ''
       mkdir -p $out/lib/firmware
-      cp -r ${pkgs.linux-firmware}/lib/firmware/libertas $out/lib/firmware/
+      cp -rL ${pkgs.linux-firmware}/lib/firmware/libertas $out/lib/firmware/
     '')
   ];
 

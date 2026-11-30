@@ -73,6 +73,7 @@
   boot.tmp.useTmpfs = false;
   documentation.enable = false;
   system.disableInstallerTools = true;
+  hardware.enableAllHardware = lib.mkForce false;
 
   nix.settings = {
     max-jobs = 0;

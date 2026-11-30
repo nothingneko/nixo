@@ -29,7 +29,7 @@
 
   fonts = {
     enableDefaultPackages = false;
-    packages = with pkgs; [ inter jetbrains-mono ];
+	packages = [ pkgs.inter (import pkgs.path { system = "x86_64-linux"; }).jetbrains-mono ];
     fontconfig.defaultFonts = {
       sansSerif = [ "Inter" ];
       monospace = [ "JetBrains Mono" ];

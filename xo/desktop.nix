@@ -5,6 +5,14 @@
 
   nixpkgs.overlays = [
     (final: prev: {
+      pkgsX86 = import prev.path { system = "x86_64-linux"; };
+      shellcheck-minimal = final.pkgsX86.shellcheck-minimal;
+      rofi-unwrapped = prev.rofi-unwrapped.overrideAttrs (old: {
+        nativeBuildInputs = map (
+          p: if (p.pname or "") == "pandoc-cli" || (p.pname or "") == "pandoc" then final.pkgsX86.pandoc else p
+        ) old.nativeBuildInputs;
+      });
+
       jwm = prev.jwm.overrideAttrs (old: {
         buildInputs = lib.remove prev.librsvg old.buildInputs;
         configureFlags = (old.configureFlags or [ ]) ++ [ "--disable-rsvg" ];
